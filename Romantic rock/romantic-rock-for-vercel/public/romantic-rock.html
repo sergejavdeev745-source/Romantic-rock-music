@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Romantic Rock Music — Sergei Romantic</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .animate-spin { animation: spin 1s linear infinite; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.7s ease-out forwards; }
+    @keyframes pulse-bar { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+    .animate-pulse-bar { animation: pulse-bar 1s ease-in-out infinite; }
+    .view { display: none; }
+    .view.active { display: flex; }
+    .tarot-card-reveal { transition: all 0.7s ease; }
+    input[type="file"]::file-selector-button {
+      background: linear-gradient(to right, #be123c, #9f1239);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 12px;
+      font-weight: 500;
+    }
+    input[type="file"]::file-selector-button:hover {
+      background: linear-gradient(to right, #e11d48, #be123c);
+    }
+    .scrollbar-styled::-webkit-scrollbar { width: 6px; }
+    .scrollbar-styled::-webkit-scrollbar-track { background: #27272a; border-radius: 3px; }
+    .scrollbar-styled::-webkit-scrollbar-thumb { background: #52525b; border-radius: 3px; }
+    .scrollbar-styled::-webkit-scrollbar-thumb:hover { background: #71717a; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen">
+
+  <!-- ==================== SVG ICON DEFINITIONS (hidden) ==================== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="icon-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7Zm3 16h14"/>
+    </symbol>
+    <symbol id="icon-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24" fill="currentColor">
+      <polygon points="6,3 20,12 6,21"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+      <rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>
+    </symbol>
+    <symbol id="icon-trash2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777Zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+    </symbol>
+    <symbol id="icon-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+    </symbol>
+    <symbol id="icon-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+      <path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="icon-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+    </symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
+    </symbol>
+    <symbol id="icon-loader2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/>
+    </symbol>
+  </svg>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <div id="view-login" class="view min-h-screen flex-col bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-rose-950/20 via-transparent to-amber-950/20"></div>
+    <div class="absolute top-20 left-10 w-72 h-72 bg-rose-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
+    <div class="relative flex-1 flex items-center justify-center px-4">
+      <div class="w-full max-w-md bg-zinc-900/80 backdrop-blur-xl border-2 border-amber-500/30 shadow-2xl shadow-amber-500/10 rounded-2xl">
+        <div class="p-6 space-y-4">
+          <div class="flex justify-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-amber-500 to-rose-600 rounded-full flex items-center justify-center shadow-lg shadow-amber-500/30">
+              <svg class="w-10 h-10 text-white"><use href="#icon-lock"/></svg>
+            </div>
+          </div>
+          <h2 class="text-2xl text-white text-center font-bold">Вход в Админ Панель</h2>
+          <p class="text-zinc-400 text-center text-sm">Введите пароль для доступа к управлению</p>
+        </div>
+        <div class="px-6 pb-6">
+          <form id="login-form" class="space-y-4">
+            <div class="space-y-2">
+              <label class="text-sm text-zinc-300 flex items-center gap-2">
+                <svg class="w-4 h-4"><use href="#icon-key"/></svg>
+                Пароль
+              </label>
+              <input
+                id="login-password"
+                type="password"
+                placeholder="Введите пароль"
+                class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
+                autofocus
+              />
+              <p id="login-error" class="text-red-500 text-sm hidden items-center gap-2">
+                <svg class="w-4 h-4"><use href="#icon-zap"/></svg>
+                <span>Неверный пароль!</span>
+              </p>
+            </div>
+            <div class="flex gap-3">
+              <button
+                type="button"
+                onclick="navigateTo('home')"
+                class="flex-1 px-4 py-2.5 border border-zinc-700 text-zinc-300 hover:bg-zinc-800 rounded-lg transition-all font-medium"
+              >
+                ← Назад
+              </button>
+              <button
+                type="submit"
+                class="flex-1 px-4 py-2.5 bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-700 hover:to-rose-700 text-white rounded-lg transition-all font-medium flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4"><use href="#icon-crown"/></svg>
+                Войти
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN VIEW ==================== -->
+  <div id="view-admin" class="view min-h-screen flex-col bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-amber-950/10 via-transparent to-rose-950/10"></div>
+    <div class="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-amber-500/5 to-transparent"></div>
+
+    <header class="relative border-b border-zinc-800 bg-zinc-950/50 backdrop-blur z-10">
+      <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-rose-600 rounded-full flex items-center justify-center overflow-hidden">
+            <img src="/images/guitar-icon-amber.png" alt="Admin" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <h1 class="text-2xl font-bold text-white">Romantic Rock Music</h1>
+        </div>
+        <button
+          onclick="navigateTo('home')"
+          class="px-4 py-2 border border-zinc-700 text-zinc-300 hover:bg-zinc-800 rounded-lg transition-all"
+        >
+          ← Назад
+        </button>
+      </div>
+    </header>
+
+    <main class="relative flex-1 container mx-auto px-4 py-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex items-center gap-3 mb-8">
+          <svg class="w-8 h-8 text-amber-500"><use href="#icon-crown"/></svg>
+          <h2 class="text-3xl font-bold text-white">Админ Панель</h2>
+          <svg class="w-6 h-6 text-rose-500"><use href="#icon-sparkles"/></svg>
+        </div>
+
+        <div class="grid md:grid-cols-1 gap-6">
+          <!-- Upload Form Card -->
+          <div class="bg-zinc-900/50 backdrop-blur border border-zinc-800 hover:border-rose-500/30 transition-all rounded-2xl">
+            <div class="p-6 space-y-1">
+              <h3 class="text-white flex items-center gap-2 text-lg font-semibold">
+                <div class="w-8 h-8 bg-gradient-to-br from-rose-500 to-rose-700 rounded-lg flex items-center justify-center">
+                  <svg class="w-4 h-4 text-white"><use href="#icon-music"/></svg>
+                </div>
+                Загрузить трек
+              </h3>
+              <p class="text-zinc-400 text-sm">Добавьте новый музыкальный трек</p>
+            </div>
+            <div class="px-6 pb-6">
+              <form id="upload-form" class="space-y-4">
+                <input
+                  id="track-title"
+                  type="text"
+                  placeholder="Название трека"
+                  required
+                  class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-rose-500 transition-all"
+                />
+                <input
+                  id="track-file"
+                  type="file"
+                  accept="audio/*"
+                  required
+                  class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-zinc-300 focus:outline-none focus:ring-2 focus:ring-rose-500 transition-all"
+                />
+                <button
+                  type="submit"
+                  class="w-full px-4 py-2.5 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white rounded-lg transition-all font-medium flex items-center justify-center gap-2"
+                >
+                  <svg class="w-4 h-4"><use href="#icon-music"/></svg>
+                  Загрузить трек
+                </button>
+                <p class="text-zinc-500 text-xs text-center">⚠ Требуется подключение к серверу для загрузки</p>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tracks List -->
+        <div class="mt-8">
+          <div class="bg-zinc-900/50 backdrop-blur border border-zinc-800 rounded-2xl">
+            <div class="p-6 space-y-1">
+              <h3 class="text-white flex items-center gap-2 text-lg font-semibold">
+                <div class="w-8 h-8 bg-gradient-to-br from-rose-500 to-rose-700 rounded-lg flex items-center justify-center">
+                  <svg class="w-4 h-4 text-white"><use href="#icon-music"/></svg>
+                </div>
+                Мои треки
+              </h3>
+              <p class="text-zinc-400 text-sm">Управление треками</p>
+            </div>
+            <div class="px-6 pb-6">
+              <div id="admin-tracks-list" class="max-h-96 overflow-y-auto scrollbar-styled space-y-3">
+                <p class="text-zinc-500 text-center py-8">Пока нет загруженных треков</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== LISTENER VIEW ==================== -->
+  <div id="view-listener" class="view min-h-screen flex-col bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-rose-950/10 via-transparent to-amber-950/10"></div>
+    <div class="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-rose-500/5 to-transparent"></div>
+
+    <!-- Decorative background image -->
+    <div class="absolute top-0 left-0 right-0 h-64 opacity-20 pointer-events-none overflow-hidden">
+      <img src="/images/rock-concert.png" alt="Rock background" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent to-zinc-950"></div>
+    </div>
+
+    <header class="relative border-b border-zinc-800 bg-zinc-950/50 backdrop-blur z-10">
+      <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-rose-500/50">
+            <img src="/images/headphones-rock.png" alt="Logo" class="w-full h-full object-cover" />
+          </div>
+          <h1 class="text-2xl font-bold text-white">Romantic Rock Music</h1>
+        </div>
+        <button
+          onclick="navigateTo('home')"
+          class="px-4 py-2 border border-zinc-700 text-zinc-300 hover:bg-zinc-800 rounded-lg transition-all"
+        >
+          ← Назад
+        </button>
+      </div>
+    </header>
+
+    <main class="relative flex-1 container mx-auto px-4 py-8 pb-32 z-10">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex items-center gap-3 mb-8">
+          <svg class="w-8 h-8 text-rose-500"><use href="#icon-headphones"/></svg>
+          <h2 class="text-3xl font-bold text-white">Музыка для вас</h2>
+          <svg class="w-6 h-6 text-amber-500"><use href="#icon-sparkles"/></svg>
+        </div>
+
+        <div class="bg-zinc-900/50 backdrop-blur border border-zinc-800 rounded-2xl">
+          <div class="p-6 space-y-1">
+            <h3 class="text-white flex items-center gap-2 text-lg font-semibold">
+              <div class="w-8 h-8 bg-gradient-to-br from-rose-500 to-rose-700 rounded-lg flex items-center justify-center">
+                <svg class="w-4 h-4 text-white"><use href="#icon-music"/></svg>
+              </div>
+              Мои треки
+            </h3>
+          </div>
+          <div class="px-6 pb-6">
+            <div id="listener-tracks-list" class="space-y-3">
+              <p class="text-zinc-500 text-center py-8">Скоро здесь появится музыка...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Audio Player - фиксированный внизу -->
+    <div id="audio-player" class="fixed bottom-0 left-0 right-0 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800 p-4 z-50 hidden">
+      <div class="container mx-auto max-w-4xl flex items-center gap-4">
+        <button
+          onclick="togglePlay()"
+          class="text-rose-500 hover:text-rose-400 hover:bg-rose-500/10 p-2 rounded-lg transition-all"
+        >
+          <svg id="player-play-icon" class="w-6 h-6"><use href="#icon-play"/></svg>
+          <svg id="player-pause-icon" class="w-6 h-6 hidden"><use href="#icon-pause"/></svg>
+        </button>
+        <div class="flex-1 min-w-0">
+          <p id="player-track-title" class="text-white font-medium truncate">—</p>
+          <p class="text-zinc-500 text-sm">Sergei Romantic</p>
+        </div>
+        <audio id="audio-element" preload="auto" onended="handleAudioEnded()"></audio>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAROT VIEW ==================== -->
+  <div id="view-tarot" class="view min-h-screen flex-col bg-gradient-to-b from-zinc-950 via-purple-950/30 to-zinc-950 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-purple-950/20 via-transparent to-amber-950/20"></div>
+    <div class="absolute top-20 left-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-500/5 rounded-full blur-3xl"></div>
+
+    <header class="relative border-b border-zinc-800 bg-zinc-950/50 backdrop-blur z-10">
+      <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-purple-500/50">
+            <img src="/images/tarot-icon.png" alt="Tarot" class="w-full h-full object-cover" />
+          </div>
+          <h1 class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-amber-400 bg-clip-text text-transparent">
+            Гадание на Таро
+          </h1>
+        </div>
+        <button
+          onclick="navigateTo('home'); resetTarot()"
+          class="px-4 py-2 border border-zinc-700 text-zinc-300 hover:bg-zinc-800 rounded-lg transition-all"
+        >
+          ← Назад
+        </button>
+      </div>
+    </header>
+
+    <main class="relative flex-1 container mx-auto px-4 py-8 z-10">
+      <div class="max-w-3xl mx-auto space-y-8">
+        <!-- Question Card -->
+        <div class="bg-zinc-900/50 backdrop-blur border border-purple-500/20 rounded-2xl">
+          <div class="p-6 space-y-1">
+            <h3 class="text-white flex items-center gap-2 text-lg font-semibold">
+              <svg class="w-5 h-5 text-purple-400"><use href="#icon-eye"/></svg>
+              Задайте ваш вопрос
+            </h3>
+          </div>
+          <div class="px-6 pb-6 space-y-4">
+            <input
+              id="tarot-question"
+              type="text"
+              placeholder="О чём вы хотите узнать?..."
+              class="w-full bg-zinc-800 border border-purple-500/30 rounded-lg px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+            />
+            <div class="flex gap-3">
+              <button
+                id="btn-spread-single"
+                onclick="setSpread('single')"
+                class="px-4 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg transition-all font-medium"
+              >
+                🃏 Одна карта
+              </button>
+              <button
+                id="btn-spread-three"
+                onclick="setSpread('three')"
+                class="px-4 py-2 border border-purple-500/30 text-purple-300 hover:bg-purple-500/10 rounded-lg transition-all font-medium"
+              >
+                🃏🃏🃏 Три карты
+              </button>
+            </div>
+            <button
+              id="btn-tarot-read"
+              onclick="doTarotReading()"
+              class="w-full px-4 py-6 bg-gradient-to-r from-purple-600 via-amber-600 to-purple-600 hover:from-purple-700 hover:via-amber-700 hover:to-purple-700 text-white text-lg rounded-xl transition-all font-medium flex items-center justify-center gap-2"
+            >
+              <svg class="w-5 h-5"><use href="#icon-sparkles"/></svg>
+              Гадать
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarot Result -->
+        <div id="tarot-result-area" class="hidden space-y-6">
+          <div id="tarot-cards-display" class="flex justify-center gap-4 flex-col sm:flex-row"></div>
+          <div id="tarot-reading-card" class="bg-zinc-900/50 backdrop-blur border border-purple-500/20 rounded-2xl opacity-0 translate-y-4 transition-all duration-700">
+            <div class="p-6 space-y-1">
+              <h3 class="text-white flex items-center gap-2 text-lg font-semibold">
+                <svg class="w-5 h-5 text-purple-400"><use href="#icon-flame"/></svg>
+                Расклад
+              </h3>
+              <p id="tarot-reading-question" class="text-purple-300 italic text-sm"></p>
+            </div>
+            <div class="px-6 pb-6">
+              <div id="tarot-reading-text" class="text-zinc-300 leading-relaxed whitespace-pre-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="relative border-t border-zinc-800 bg-zinc-950/50 backdrop-blur mt-auto z-10">
+      <div class="container mx-auto px-4 py-6 text-center">
+        <p class="text-zinc-500 text-sm">
+          🔮 Гадание на Таро — Romantic Rock Music — Sergei Romantic
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== HOME VIEW ==================== -->
+  <div id="view-home" class="view min-h-screen flex-col bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-rose-950/20 via-transparent to-amber-950/20"></div>
+    <div class="absolute top-20 left-10 w-72 h-72 bg-rose-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-40 right-20 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-40 left-1/4 w-80 h-80 bg-gradient-to-br from-rose-500/10 to-amber-500/10 rounded-full blur-3xl"></div>
+
+    <header class="relative border-b border-zinc-800 bg-zinc-950/50 backdrop-blur z-10">
+      <div class="container mx-auto px-4 py-6">
+        <div class="flex items-center justify-center gap-3">
+          <svg class="w-8 h-8 text-rose-500"><use href="#icon-flame"/></svg>
+          <h1 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-rose-500 via-amber-500 to-rose-500 bg-clip-text text-transparent">
+            Romantic Rock Music
+          </h1>
+          <svg class="w-8 h-8 text-amber-500"><use href="#icon-flame"/></svg>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative flex-1 container mx-auto px-4 py-12 z-10">
+      <div class="max-w-4xl mx-auto space-y-12">
+        <!-- Hero Section with Guitar Image -->
+        <section class="text-center space-y-8">
+          <!-- Guitar hero image -->
+          <div class="relative w-full max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-2xl shadow-rose-500/20 border border-zinc-800/50">
+            <div class="relative aspect-video">
+              <img src="/images/hero-guitar.png" alt="Electric Guitar - Romantic Rock" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-r from-zinc-950/40 to-transparent"></div>
+            </div>
+          </div>
+
+          <!-- Avatar & Name -->
+          <div class="relative">
+            <div class="relative inline-block">
+              <div class="absolute inset-0 bg-gradient-to-r from-rose-500 to-amber-500 rounded-full blur-xl opacity-50"></div>
+              <div class="relative w-28 h-28 rounded-full overflow-hidden border-4 border-rose-500/50 shadow-2xl shadow-rose-500/30">
+                <img src="/images/guitar-icon-amber.png" alt="Sergei Romantic" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-center gap-2">
+              <svg class="w-6 h-6 text-amber-500"><use href="#icon-sparkles"/></svg>
+              <h2 class="text-5xl md:text-6xl font-bold bg-gradient-to-r from-white via-zinc-200 to-white bg-clip-text text-transparent">
+                Sergei Romantic
+              </h2>
+              <svg class="w-6 h-6 text-rose-500"><use href="#icon-sparkles"/></svg>
+            </div>
+            <p class="text-xl md:text-2xl text-zinc-300 italic max-w-2xl mx-auto">
+              "Здесь живет музыка, которой нет на площадках"
+            </p>
+          </div>
+        </section>
+
+        <!-- Guitar-Shaped Entry Buttons -->
+        <section class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+          <!-- Админ Button -->
+          <button
+            onclick="navigateTo('login')"
+            class="group relative w-full sm:w-56 transition-all duration-300 hover:scale-105 active:scale-95"
+          >
+            <div class="relative bg-gradient-to-b from-amber-600 via-amber-700 to-amber-900 rounded-2xl p-[3px] shadow-2xl shadow-amber-500/30 group-hover:shadow-amber-500/50 transition-all">
+              <div class="bg-gradient-to-b from-amber-600 to-amber-800 rounded-2xl px-6 py-8 flex flex-col items-center gap-4">
+                <div class="relative">
+                  <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400/50 shadow-lg shadow-amber-500/40 group-hover:shadow-amber-400/60 transition-all">
+                    <img src="/images/guitar-icon-amber.png" alt="Админ" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-amber-400 rounded-full flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5 text-amber-900"><use href="#icon-crown"/></svg>
+                  </div>
+                </div>
+                <div class="text-center">
+                  <span class="text-white text-xl font-bold block">Админ</span>
+                  <span class="text-amber-200/70 text-xs">Управление</span>
+                </div>
+              </div>
+            </div>
+          </button>
+
+          <!-- Слушатель Button -->
+          <button
+            onclick="navigateTo('listener')"
+            class="group relative w-full sm:w-56 transition-all duration-300 hover:scale-105 active:scale-95"
+          >
+            <div class="relative bg-gradient-to-b from-rose-600 via-rose-700 to-rose-900 rounded-2xl p-[3px] shadow-2xl shadow-rose-500/30 group-hover:shadow-rose-500/50 transition-all">
+              <div class="bg-gradient-to-b from-rose-600 to-rose-800 rounded-2xl px-6 py-8 flex flex-col items-center gap-4">
+                <div class="relative">
+                  <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-rose-400/50 shadow-lg shadow-rose-500/40 group-hover:shadow-rose-400/60 transition-all">
+                    <img src="/images/headphones-rock.png" alt="Слушатель" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-rose-400 rounded-full flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5 text-rose-900"><use href="#icon-play"/></svg>
+                  </div>
+                </div>
+                <div class="text-center">
+                  <span class="text-white text-xl font-bold block">Слушатель</span>
+                  <span class="text-rose-200/70 text-xs">Музыка</span>
+                </div>
+              </div>
+            </div>
+          </button>
+
+          <!-- Таро Button -->
+          <button
+            onclick="navigateTo('tarot')"
+            class="group relative w-full sm:w-56 transition-all duration-300 hover:scale-105 active:scale-95"
+          >
+            <div class="relative bg-gradient-to-b from-purple-600 via-purple-700 to-purple-900 rounded-2xl p-[3px] shadow-2xl shadow-purple-500/30 group-hover:shadow-purple-500/50 transition-all">
+              <div class="bg-gradient-to-b from-purple-600 to-purple-800 rounded-2xl px-6 py-8 flex flex-col items-center gap-4">
+                <div class="relative">
+                  <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-purple-400/50 shadow-lg shadow-purple-500/40 group-hover:shadow-purple-400/60 transition-all">
+                    <img src="/images/tarot-icon.png" alt="Таро" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-purple-400 rounded-full flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5 text-purple-900"><use href="#icon-sparkles"/></svg>
+                  </div>
+                </div>
+                <div class="text-center">
+                  <span class="text-white text-xl font-bold block">Таро</span>
+                  <span class="text-purple-200/70 text-xs">Гадание</span>
+                </div>
+              </div>
+            </div>
+          </button>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="relative rounded-xl overflow-hidden h-48 shadow-xl shadow-rose-500/10 border border-zinc-800/30">
+            <img src="/images/romantic-guitar.png" alt="Romantic Guitar" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <p class="text-white font-bold text-lg">Romantic Rock</p>
+              <p class="text-zinc-300 text-sm">Музыка с душой</p>
+            </div>
+          </div>
+          <div class="relative rounded-xl overflow-hidden h-48 shadow-xl shadow-amber-500/10 border border-zinc-800/30">
+            <img src="/images/rock-concert.png" alt="Rock Concert" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <p class="text-white font-bold text-lg">Live Energy</p>
+              <p class="text-zinc-300 text-sm">Рок-энергия</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- History Section -->
+        <section>
+          <div class="bg-zinc-900/50 backdrop-blur border border-zinc-800 hover:border-zinc-700 transition-all rounded-2xl">
+            <div class="p-6">
+              <h3 class="text-white flex items-center gap-2 text-2xl font-semibold">
+                <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-rose-600 rounded-lg flex items-center justify-center">
+                  <svg class="w-5 h-5 text-white"><use href="#icon-history"/></svg>
+                </div>
+                История создания
+              </h3>
+            </div>
+            <div class="px-6 pb-6 text-zinc-300 space-y-4">
+              <p>
+                Этот проект родился из страсти к музыке и желания делиться творчеством
+                напрямую со слушателями, минуя границы и ограничения стриминговых платформ.
+              </p>
+              <p>
+                <strong class="bg-gradient-to-r from-amber-500 to-rose-500 bg-clip-text text-transparent">Romantic Rock Music</strong> — это пространство,
+                где каждый звук создан с душой, где рок-энергия встречается с романтикой,
+                а музыка говорит на языке чувств.
+              </p>
+              <p>
+                Здесь вы найдёте эксклюзивные треки, которые нигде больше не услышите.
+                Это моя история, рассказанная через музыку — и я рад, что вы стали её частью.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="relative border-t border-zinc-800 bg-zinc-950/50 backdrop-blur mt-auto z-10">
+      <div class="container mx-auto px-4 py-6 text-center">
+        <div class="flex items-center justify-center gap-2 text-zinc-500">
+          <svg class="w-4 h-4 text-rose-500"><use href="#icon-flame"/></svg>
+          <p>
+            © <span id="footer-year"></span> Romantic Rock Music — Sergei Romantic
+          </p>
+          <svg class="w-4 h-4 text-amber-500"><use href="#icon-flame"/></svg>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ===== STATE =====
+    let currentView = 'home';
+    let tarotSpread = 'single';
+    let tarotLoading = false;
+    let tarotResult = null;
+    let currentTrack = null;
+    let isPlaying = false;
+    const ADMIN_PASSWORD = 'SergeiRock2026';
+
+    // ===== TEMPLATES / DATA =====
+    const majorArcana = [
+      { id: 0, name: "Шут", emoji: "🃏", meaning: "Новое начало, спонтанность, вера в жизнь" },
+      { id: 1, name: "Маг", emoji: "🧙", meaning: "Мастерство, сила воли, способность действовать" },
+      { id: 2, name: "Верховная Жрица", emoji: "🌙", meaning: "Интуиция, тайны, подсознание, мудрость" },
+      { id: 3, name: "Императрица", emoji: "👑", meaning: "Плодородие, изобилие, материнство, природа" },
+      { id: 4, name: "Император", emoji: "🏛️", meaning: "Авторитет, структура, стабильность, контроль" },
+      { id: 5, name: "Жрец", emoji: "📿", meaning: "Традиция, духовное руководство, вера, обучение" },
+      { id: 6, name: "Влюблённые", emoji: "💕", meaning: "Любовь, гармония, отношения, выбор" },
+      { id: 7, name: "Колесница", emoji: "⚔️", meaning: "Победа, волевое усилие, триумф, движение" },
+      { id: 8, name: "Сила", emoji: "🦁", meaning: "Смелость, терпение, внутренняя сила, храбрость" },
+      { id: 9, name: "Отшельник", emoji: "⛰️", meaning: "Самоанализ, уединение, поиск истины" },
+      { id: 10, name: "Колесо Фортуны", emoji: "🎡", meaning: "Перемены, циклы, удача, судьба" },
+      { id: 11, name: "Справедливость", emoji: "⚖️", meaning: "Баланс, честность, ответственность, истина" },
+      { id: 12, name: "Повешенный", emoji: "🔄", meaning: "Пауза, новый взгляд, жертва, ожидание" },
+      { id: 13, name: "Смерть", emoji: "💀", meaning: "Трансформация, завершение, перерождение" },
+      { id: 14, name: "Умеренность", emoji: "🕊️", meaning: "Баланс, терпение, гармония, целительство" },
+      { id: 15, name: "Дьявол", emoji: "🔗", meaning: "Привязанность, искушение, ограничения, тень" },
+      { id: 16, name: "Башня", emoji: "⚡", meaning: "Разрушение, внезапные перемены, пробуждение" },
+      { id: 17, name: "Звезда", emoji: "⭐", meaning: "Надежда, вдохновение, обновление, мечты" },
+      { id: 18, name: "Луна", emoji: "🌕", meaning: "Иллюзии, страх, интуиция, подсознание" },
+      { id: 19, name: "Солнце", emoji: "☀️", meaning: "Счастье, успех, жизненная сила, радость" },
+      { id: 20, name: "Суд", emoji: "📯", meaning: "Пробуждение, возрождение, внутренний зов" },
+      { id: 21, name: "Мир", emoji: "🌍", meaning: "Завершение, интеграция, целостность, гармония" },
+    ];
+
+    // ===== NAVIGATION =====
+    function navigateTo(view) {
+      document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('view-' + view);
+      if (target) {
+        target.classList.add('active');
+        currentView = view;
+        // Scroll to top
+        window.scrollTo(0, 0);
+      }
+    }
+
+    // ===== LOGIN =====
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const password = document.getElementById('login-password').value;
+      const errorEl = document.getElementById('login-error');
+      const submitBtn = this.querySelector('button[type="submit"]');
+
+      if (password === ADMIN_PASSWORD) {
+        errorEl.classList.add('hidden');
+        document.getElementById('login-password').value = '';
+        navigateTo('admin');
+      } else {
+        errorEl.classList.remove('hidden');
+        errorEl.classList.add('flex');
+      }
+    });
+
+    // ===== UPLOAD FORM =====
+    document.getElementById('upload-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Загрузка треков требует подключения к серверу.');
+    });
+
+    // ===== AUDIO PLAYER =====
+    function playTrack(trackId) {
+      if (currentTrack && currentTrack.id === trackId) {
+        togglePlay();
+      } else {
+        currentTrack = tracks.find(t => t.id === trackId);
+        isPlaying = true;
+        updatePlayerUI();
+        document.getElementById('audio-player').classList.remove('hidden');
+      }
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      updatePlayerUI();
+    }
+
+    function handleAudioEnded() {
+      isPlaying = false;
+      updatePlayerUI();
+    }
+
+    function updatePlayerUI() {
+      const playIcon = document.getElementById('player-play-icon');
+      const pauseIcon = document.getElementById('player-pause-icon');
+      const titleEl = document.getElementById('player-track-title');
+
+      if (currentTrack) {
+        titleEl.textContent = currentTrack.title;
+        document.getElementById('audio-player').classList.remove('hidden');
+      }
+
+      if (isPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+      }
+
+      // Update track list play/pause icons
+      renderListenerTracks();
+    }
+
+    // Demo tracks (since no backend)
+    const tracks = [
+      { id: 'demo1', title: '🔥 Romantic Fire — Demo', filename: 'demo.mp3', createdAt: '2025-01-15' },
+      { id: 'demo2', title: '🎸 Rock Ballad — Demo', filename: 'demo2.mp3', createdAt: '2025-02-20' },
+      { id: 'demo3', title: '💜 Midnight Rose — Demo', filename: 'demo3.mp3', createdAt: '2025-03-10' },
+    ];
+
+    function renderListenerTracks() {
+      const container = document.getElementById('listener-tracks-list');
+      if (tracks.length === 0) {
+        container.innerHTML = '<p class="text-zinc-500 text-center py-8">Скоро здесь появится музыка...</p>';
+        return;
+      }
+      container.innerHTML = tracks.map(track => `
+        <div
+          class="flex items-center p-4 bg-zinc-800/50 rounded-lg hover:bg-zinc-700/50 transition-colors cursor-pointer"
+          onclick="playTrack('${track.id}')"
+        >
+          <button
+            class="text-rose-500 hover:text-rose-400 hover:bg-rose-500/10 p-2 rounded-lg transition-all mr-3"
+            onclick="event.stopPropagation(); playTrack('${track.id}')"
+          >
+            ${currentTrack?.id === track.id && isPlaying
+              ? '<svg class="w-5 h-5"><use href="#icon-pause"/></svg>'
+              : '<svg class="w-5 h-5"><use href="#icon-play"/></svg>'
+            }
+          </button>
+          <div class="flex-1 truncate">
+            <p class="text-white font-medium truncate">${track.title}</p>
+            <p class="text-zinc-500 text-xs">${new Date(track.createdAt).toLocaleDateString('ru-RU')}</p>
+          </div>
+          ${currentTrack?.id === track.id && isPlaying ? `
+            <div class="flex gap-1 ml-3">
+              <div class="w-1 bg-rose-500 rounded-full animate-pulse-bar" style="height:16px; animation-delay:0ms"></div>
+              <div class="w-1 bg-rose-500 rounded-full animate-pulse-bar" style="height:24px; animation-delay:150ms"></div>
+              <div class="w-1 bg-rose-500 rounded-full animate-pulse-bar" style="height:12px; animation-delay:300ms"></div>
+              <div class="w-1 bg-rose-500 rounded-full animate-pulse-bar" style="height:20px; animation-delay:450ms"></div>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderAdminTracks() {
+      const container = document.getElementById('admin-tracks-list');
+      if (tracks.length === 0) {
+        container.innerHTML = '<p class="text-zinc-500 text-center py-8">Пока нет загруженных треков</p>';
+        return;
+      }
+      container.innerHTML = tracks.map(track => `
+        <div class="flex items-center justify-between p-3 bg-zinc-800/50 rounded-lg hover:bg-zinc-700/50 transition-colors">
+          <div class="flex-1 truncate">
+            <p class="text-white font-medium truncate">${track.title}</p>
+            <p class="text-zinc-500 text-xs">${new Date(track.createdAt).toLocaleDateString('ru-RU')}</p>
+          </div>
+          <button
+            class="text-red-500 hover:text-red-400 hover:bg-red-500/10 p-2 rounded-lg transition-all"
+            onclick="deleteTrack('${track.id}')"
+          >
+            <svg class="w-4 h-4"><use href="#icon-trash2"/></svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function deleteTrack(id) {
+      if (!confirm('Удалить этот трек?')) return;
+      const idx = tracks.findIndex(t => t.id === id);
+      if (idx > -1) {
+        tracks.splice(idx, 1);
+        if (currentTrack && currentTrack.id === id) {
+          currentTrack = null;
+          isPlaying = false;
+          document.getElementById('audio-player').classList.add('hidden');
+        }
+        renderAdminTracks();
+        renderListenerTracks();
+      }
+    }
+
+    // ===== TAROT =====
+    function setSpread(type) {
+      tarotSpread = type;
+      const btnSingle = document.getElementById('btn-spread-single');
+      const btnThree = document.getElementById('btn-spread-three');
+
+      if (type === 'single') {
+        btnSingle.className = 'px-4 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg transition-all font-medium';
+        btnThree.className = 'px-4 py-2 border border-purple-500/30 text-purple-300 hover:bg-purple-500/10 rounded-lg transition-all font-medium';
+      } else {
+        btnSingle.className = 'px-4 py-2 border border-purple-500/30 text-purple-300 hover:bg-purple-500/10 rounded-lg transition-all font-medium';
+        btnThree.className = 'px-4 py-2 bg-gradient-to-r from-amber-600 to-purple-700 text-white rounded-lg transition-all font-medium';
+      }
+    }
+
+    function resetTarot() {
+      tarotResult = null;
+      document.getElementById('tarot-result-area').classList.add('hidden');
+      document.getElementById('tarot-question').value = '';
+      setSpread('single');
+    }
+
+    function drawRandomCards(count) {
+      const shuffled = [...majorArcana].sort(() => Math.random() - 0.5);
+      return shuffled.slice(0, count);
+    }
+
+    function generateReading(cards, question) {
+      const positionLabels = cards.length === 3 ? ['Прошлое', 'Настоящее', 'Будущее'] : [];
+      let reading = '';
+
+      if (cards.length === 1) {
+        const card = cards[0];
+        reading = `Карта ${card.emoji} «${card.name}» выпала вам в ответ на вопрос.\n\n${card.meaning}.\n\nЭта карта говорит о том, что сейчас самое время довериться интуиции и действовать смело. Рок-душа Сергея поёт именно для таких моментов.`;
+      } else {
+        cards.forEach((card, i) => {
+          reading += `🃏 ${positionLabels[i]} — ${card.emoji} «${card.name}»\n${card.meaning}.\n\n`;
+        });
+        reading += `Эти три карты говорят о глубокой связи между вашим прошлым, настоящим и будущим. Музыка — это язык, который связывает все времена. Пусть рок-мелодии Романтика укажут вам верный путь.`;
+      }
+
+      return reading;
+    }
+
+    function doTarotReading() {
+      if (tarotLoading) return;
+      tarotLoading = true;
+
+      const btn = document.getElementById('btn-tarot-read');
+      btn.innerHTML = `
+        <svg class="w-5 h-5 animate-spin"><use href="#icon-loader2"/></svg>
+        Карты тасуются...
+      `;
+      btn.disabled = true;
+
+      const question = document.getElementById('tarot-question').value || 'Что готовит судьба?';
+      const count = tarotSpread === 'single' ? 1 : 3;
+
+      // Simulate loading delay
+      setTimeout(() => {
+        const cards = drawRandomCards(count);
+        const reading = generateReading(cards, question);
+        tarotResult = { cards, reading, question };
+
+        // Show cards
+        const resultArea = document.getElementById('tarot-result-area');
+        resultArea.classList.remove('hidden');
+        resultArea.classList.add('animate-fade-in');
+
+        // Render cards
+        const cardsDisplay = document.getElementById('tarot-cards-display');
+        const spreadClass = tarotSpread === 'three' ? 'flex-col sm:flex-row' : '';
+        cardsDisplay.className = `flex justify-center gap-4 ${spreadClass}`;
+
+        cardsDisplay.innerHTML = cards.map((card, index) => `
+          <div
+            class="relative cursor-pointer tarot-card-reveal"
+            style="opacity:0; transform:scale(0.95); transition-delay:${index * 300}ms"
+          >
+            <div class="w-36 h-56 rounded-xl border-2 flex flex-col items-center justify-center p-4 bg-gradient-to-br from-zinc-800 to-zinc-900 border-zinc-600 transition-all duration-500">
+              <span class="text-5xl mb-3">🂠</span>
+              <p class="text-white font-bold text-center text-sm">???</p>
+            </div>
+          </div>
+        `).join('');
+
+        // Reveal cards after a beat
+        setTimeout(() => {
+          const cardEls = cardsDisplay.querySelectorAll('.tarot-card-reveal');
+          cardEls.forEach((el, index) => {
+            setTimeout(() => {
+              el.style.opacity = '1';
+              el.style.transform = 'scale(1)';
+              const inner = el.querySelector('div');
+              inner.className = 'w-36 h-56 rounded-xl border-2 flex flex-col items-center justify-center p-4 bg-gradient-to-br from-purple-900/80 to-zinc-900 border-purple-400/50 shadow-lg shadow-purple-500/20 transition-all duration-500';
+              inner.innerHTML = `
+                <span class="text-5xl mb-3">${cards[index].emoji}</span>
+                <p class="text-white font-bold text-center text-sm">${cards[index].name}</p>
+                ${tarotSpread === 'three' ? `<p class="text-purple-300 text-xs mt-1">${index === 0 ? 'Прошлое' : index === 1 ? 'Настоящее' : 'Будущее'}</p>` : ''}
+              `;
+            }, index * 400);
+          });
+
+          // Show reading text
+          setTimeout(() => {
+            const readingCard = document.getElementById('tarot-reading-card');
+            readingCard.style.opacity = '1';
+            readingCard.style.transform = 'translateY(0)';
+            document.getElementById('tarot-reading-question').textContent = `"${question}"`;
+            document.getElementById('tarot-reading-text').textContent = reading;
+          }, cards.length * 400 + 500);
+
+          // Reset button
+          tarotLoading = false;
+          btn.innerHTML = `
+            <svg class="w-5 h-5"><use href="#icon-sparkles"/></svg>
+            Гадать ещё раз
+          `;
+          btn.disabled = false;
+        }, 600);
+      }, 1500);
+    }
+
+    // ===== INIT =====
+    function init() {
+      // Set footer year
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+      // Show home view
+      navigateTo('home');
+
+      // Render demo tracks
+      renderAdminTracks();
+      renderListenerTracks();
+    }
+
+    init();
+  </script>
+</body>
+</html>
